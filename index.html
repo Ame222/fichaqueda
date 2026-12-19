@@ -666,7 +666,7 @@
                 </div>
             </div>
             <div class="card-glass rounded-2xl overflow-hidden border border-gold-500/20" style="height: 80vh;">
-                <iframe id="rulesDocIframe" src=" " class="w-full h-full bg-white" title="Livro de Regras - A Queda"></iframe>
+                <iframe id="rulesDocIframe" src="about:blank" class="w-full h-full bg-white" title="Livro de Regras - A Queda"></iframe>
             </div>
         </section>
 
@@ -2865,9 +2865,9 @@
                     : 'text-slate-300 hover:text-white font-semibold px-3 py-1.5 rounded-md text-xs transition flex items-center gap-1.5';
             }
             if (isLivro) {
-            const iframe = document.getElementById('rulesDocIframe');
-            if (iframe && !iframe.getAttribute('src')) {
-            loadRulesDoc();
+                const iframe = document.getElementById('rulesDocIframe');
+                if (iframe && (!iframe.src || !iframe.src.includes('docs.google.com'))) {
+                    loadRulesDoc();
                 }
             }
         }
@@ -2918,13 +2918,11 @@
 
         function reloadRulesDoc() {
             const iframe = document.getElementById('rulesDocIframe');
-            if (iframe && iframe.src) {
-                const current = iframe.src;
-                iframe.src = '';
-                setTimeout(() => { iframe.src = current; }, 50);
+            const embedUrl = convertGoogleDocsToEmbedUrl(DEFAULT_RULES_DOC_URL);
+            if (iframe) {
+                iframe.src = 'about:blank';
+                setTimeout(() => { iframe.src = embedUrl; }, 50);
                 showToast('Atualizando', 'Livro de Regras', 'Recarregando a versão mais recente do Google Docs.');
-            } else {
-                loadRulesDoc();
             }
         }
 
