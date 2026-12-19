@@ -667,7 +667,7 @@
                 </div>
             </div>
             <div class="card-glass rounded-2xl overflow-hidden border border-gold-500/20" style="height: 80vh;">
-                <iframe id="rulesDocIframe" src="https://docs.google.com/document/d/1WLCnfcTaEokAVICjS5TmB9B4WavyrTyeyN-JxrEgLyU/preview" class="w-full h-full bg-white" title="Livro de Regras - A Queda"></iframe>
+                <iframe id="rulesDocIframe" src=" " class="w-full h-full bg-white" title="Livro de Regras - A Queda"></iframe>
             </div>
         </section>
 
@@ -1493,6 +1493,14 @@
             return characters.find(c => c.id === activeCharId) || characters[0];
         }
 
+            let saveTimeout = null;
+            function saveToStorageDebounced() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+            saveToStorage();
+             }, 300);
+            }
+        
         function saveToStorage() {
             const payload = JSON.stringify({ activeCharId, characters });
             let saved = false;
@@ -2857,6 +2865,12 @@
                     ? 'bg-gold-600 text-abyss-950 font-semibold px-3 py-1.5 rounded-md text-xs transition flex items-center gap-1.5'
                     : 'text-slate-300 hover:text-white font-semibold px-3 py-1.5 rounded-md text-xs transition flex items-center gap-1.5';
             }
+            if (isLivro) {
+            const iframe = document.getElementById('rulesDocIframe');
+            if (iframe && !iframe.getAttribute('src')) {
+            loadRulesDoc();
+                }
+            }
         }
 
         function convertGoogleDocsToEmbedUrl(rawUrl) {
@@ -3053,7 +3067,7 @@
                     if (field === 'nome' || field === 'nivel') {
                         renderCharSelect();
                     }
-                    saveToStorage();
+                    saveToStorageDebounced();
                 });
             });
         }
@@ -3062,7 +3076,6 @@
             loadFromStorage();
             bindInputs();
             populateForm();
-            loadRulesDoc();
         };
     </script>
 </body>
